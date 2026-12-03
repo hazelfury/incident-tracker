@@ -5,14 +5,14 @@ who did it, what changed (before and after), when, and from where.
 
 ## What is recorded
 
-| Action                    | Written when                                   | `changes` (only fields that changed)        | `metadata`                         |
-| ------------------------- | ---------------------------------------------- | ------------------------------------------- | ---------------------------------- |
-| `incident.created`        | `POST /api/incidents`                          | title, status, reporter, team, category, priority, due_at (all `null -> value`) | request context |
-| `incident.assigned`       | first assignment                               | status (`new -> assigned`), assignee_id     | `reason`                           |
-| `incident.reassigned`     | assigning an incident that already has someone | assignee_id (status too if it changed)      | `reason`                           |
-| `incident.status_changed` | `PATCH /api/incidents/:id/status`              | status, resolved_at, closed_at              | `note`                             |
-| `incident.reopened`       | resolved/closed -> in_progress                 | status, resolved_at and closed_at cleared   | `note`                             |
-| `incident.escalated`      | automatic escalation job (or manual run)       | priority_id                                 | `automatic`, priority names, `reason` |
+| Action                    | Written when                                   | `changes` (only fields that changed)                                            | `metadata`                            |
+| ------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------- |
+| `incident.created`        | `POST /api/incidents`                          | title, status, reporter, team, category, priority, due_at (all `null -> value`) | request context                       |
+| `incident.assigned`       | first assignment                               | status (`new -> assigned`), assignee_id                                         | `reason`                              |
+| `incident.reassigned`     | assigning an incident that already has someone | assignee_id (status too if it changed)                                          | `reason`                              |
+| `incident.status_changed` | `PATCH /api/incidents/:id/status`              | status, resolved_at, closed_at                                                  | `note`                                |
+| `incident.reopened`       | resolved/closed -> in_progress                 | status, resolved_at and closed_at cleared                                       | `note`                                |
+| `incident.escalated`      | automatic escalation job (or manual run)       | priority_id                                                                     | `automatic`, priority names, `reason` |
 
 Request context (`requestId`, `ip`, `userAgent`) is added to `metadata` automatically for anything done
 through the API. Actions from scripts or the escalation timer have none of it. `actor_id` is `null` for the system.
@@ -29,10 +29,10 @@ Not recorded: rejected requests (400/404/409, nothing changed), and reads.
 
 ## API
 
-| Method | Path                      | Notes                                                                  |
-| ------ | ------------------------- | ---------------------------------------------------------------------- |
-| GET    | `/api/audit-logs`         | Filters: `entityType`, `entityId`, `incidentId`, `actorId`, `action`, `from`, `to` (inclusive ISO dates). Paging: `limit` (1-200, default 50), `offset`. `order=asc\|desc` (default `desc`). |
-| GET    | `/api/incidents/:id/audit` | One incident's trail, oldest first by default. 404 for an unknown incident. |
+| Method | Path                       | Notes                                                                                                                                                                                        |
+| ------ | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | `/api/audit-logs`          | Filters: `entityType`, `entityId`, `incidentId`, `actorId`, `action`, `from`, `to` (inclusive ISO dates). Paging: `limit` (1-200, default 50), `offset`. `order=asc\|desc` (default `desc`). |
+| GET    | `/api/incidents/:id/audit` | One incident's trail, oldest first by default. 404 for an unknown incident.                                                                                                                  |
 
 Response: `{ items: [...], limit, offset }`. Each item has `changes` and `metadata` already parsed, plus `actor_name`.
 Invalid filters return 400. Every response carries an `X-Request-Id` header (a client-sent one is kept, trimmed to 100 chars).

@@ -3,4 +3,5 @@ node_modules/
 data/*.sqlite3
 data/*.sqlite3-*
 coverage/
+release/
 *.log

@@ -1,8 +1,31 @@
 {
   "name": "incident-tracker-backend",
-  "version": "0.1.0",
-  "description": "Backend for the Real-Time Incident Tracking & Service Desk Management System",
+  "version": "1.0.0",
+  "description": "Real-Time Incident Tracking & Service Desk Management System: Express API, SQLite/PostgreSQL storage and a responsive dashboard",
+  "private": true,
+  "license": "UNLICENSED",
   "main": "src/server.js",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hazelfury/incident-tracker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hazelfury/incident-tracker/issues"
+  },
+  "homepage": "https://github.com/hazelfury/incident-tracker#readme",
+  "files": [
+    "src/",
+    "public/",
+    "database/",
+    "scripts/",
+    "docs/",
+    ".env.example",
+    "README.md",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
@@ -14,7 +37,9 @@
     "sla:escalate": "node scripts/run-escalation.js",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "release:check": "npm run lint && npm run format:check && npm run test:coverage && npm pack --dry-run",
+    "pack:release": "node scripts/package-release.js"
   },
   "dependencies": {
     "better-sqlite3": "^11.1.2",
